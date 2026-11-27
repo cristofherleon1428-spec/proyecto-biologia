@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fisiología Animal: Excreción y Osmorregulación</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .editorial-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .editorial-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -4px rgba(15, 23, 42, 0.08);
+      border-color: #CBD5E1;
+    }
+    .curiosity-badge {
+      background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+      border: 1px solid #F59E0B;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- =====================================================================
+       1. ENCABEZADO EDITORIAL & BARRA DE PROGRESO DE LECTURA
+       ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <!-- Barra de progreso superior -->
+    <div class="w-full h-1 bg-slate-100">
+      <div id="reading-progress" class="h-full bg-gradient-to-r from-teal-600 via-sky-500 to-indigo-600 w-0 transition-all duration-150"></div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <a href="#fundamentos" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shadow-sm group-hover:bg-teal-700 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+          </svg>
+        </div>
+        <div>
+          <span class="block font-display font-extrabold text-sm sm:text-base text-slate-900 leading-tight">Fisiología Animal</span>
+          <span class="text-xs font-semibold text-teal-700">Excreción y Osmorregulación</span>
+        </div>
+      </a>
+
+      <!-- Navegación Desktop -->
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-slate-600">
+        <a href="#fundamentos" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition-colors">Fundamentos</a>
+        <a href="#bioquimica" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition-colors">Bioquímica</a>
+        <a href="#invertebrados" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition-colors">Invertebrados</a>
+        <a href="#vertebrados" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition-colors">Vertebrados</a>
+        <a href="#curiosidades" class="px-3 py-1.5 rounded-lg hover:bg-amber-50 hover:text-amber-800 transition-colors">¿Sabías qué?</a>
+        <a href="#chequeo" class="ml-2 px-4 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition-colors shadow-sm">
+          Autoevaluación (5)
+        </a>
+      </nav>
+
+      <!-- Botón Menú Móvil -->
+      <div class="flex items-center gap-2 lg:hidden">
+        <a href="#chequeo" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold">
+          Chequeo (5)
+        </a>
+        <button id="mobile-menu-btn" aria-label="Abrir menú" class="p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Móvil -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1 text-sm font-semibold text-slate-700">
+      <a href="#fundamentos" class="block px-3 py-2 rounded-lg hover:bg-slate-100 mobile-link">1. Fundamentos: Homeostasis y Osmorregulación</a>
+      <a href="#bioquimica" class="block px-3 py-2 rounded-lg hover:bg-slate-100 mobile-link">2. Bioquímica de Desechos Nitrogenados</a>
+      <a href="#invertebrados" class="block px-3 py-2 rounded-lg hover:bg-slate-100 mobile-link">3. Estructuras en Invertebrados</a>
+      <a href="#vertebrados" class="block px-3 py-2 rounded-lg hover:bg-slate-100 mobile-link">4. Ingeniería Renal en Vertebrados</a>
+      <a href="#curiosidades" class="block px-3 py-2 rounded-lg hover:bg-amber-50 text-amber-800 mobile-link">5. Mapa Conceptual y ¿Sabías qué?</a>
+      <a href="#chequeo" class="block px-3 py-2 rounded-lg bg-slate-900 text-white mobile-link">6. Mini-Chequeo de Comprensión</a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-20 sm:space-y-28">
+
+    <!-- =====================================================================
+         HERO EDITORIAL & SECCIÓN 1: FUNDAMENTOS BIOLÓGICOS
+         ===================================================================== -->
+    <section id="fundamentos" class="scroll-mt-24 space-y-12">
+      <!-- Hero Banner -->
+      <div class="relative rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950 text-white p-8 sm:p-12 md:p-14 overflow-hidden shadow-xl">
+        <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#38BDF8 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div class="relative z-10 max-w-3xl space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-200 text-xs font-bold uppercase tracking-wider">
+            <span>Biología Comparada • Fisiología Celular y Sistémica</span>
+          </div>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl leading-tight tracking-tight">
+            Fisiología Animal: Excreción y Osmorregulación
+          </h1>
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed font-normal">
+            Cada segundo, millones de reacciones químicas dentro de las células generan subproductos tóxicos y alteran la concentración de agua y sales. Descubre cómo la evolución diseñó sistemas extraordinarios para mantener la <strong>homeostasis</strong> y permitir que los animales conquisten desde las fosas oceánicas hasta los desiertos más áridos.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a href="#bioquimica" class="px-5 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm transition-colors">
+              Explorar mecanismos
+            </a>
+            <a href="#curiosidades" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm transition-colors">
+              Ver datos curiosos
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dos pilares: Homeostasis vs Osmorregulación -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="editorial-card rounded-2xl p-6 sm:p-7 space-y-3 border-l-4 border-l-teal-600">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center font-bold text-lg">⚖️</span>
+            <h2 class="font-display font-bold text-xl text-slate-900">Homeostasis</h2>
+          </div>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Es la capacidad de un organismo para mantener estables las condiciones de su medio interno (pH sanguíneo, temperatura, concentración de iones y volumen de fluidos) frente a los cambios del entorno. Sin excreción, el pH caería o subiría drásticamente y las enzimas celulares dejarían de funcionar.
+          </p>
+        </div>
+
+        <div class="editorial-card rounded-2xl p-6 sm:p-7 space-y-3 border-l-4 border-l-sky-600">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-lg bg-sky-50 text-sky-700 flex items-center justify-center font-bold text-lg">💧</span>
+            <h2 class="font-display font-bold text-xl text-slate-900">Osmorregulación</h2>
+          </div>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Es el control activo de la <strong>presión osmótica</strong> de los líquidos corporales. Regula el ingreso y la salida de agua y electrolitos (Na⁺, K⁺, Cl⁻) para evitar que las células se deshidraten y colapsen (crenación) o absorban agua en exceso y estallen (lisis).
+          </p>
+        </div>
+      </div>
+
+      <!-- Aclaración Conceptual Clave (¡Punto extra en clase!) -->
+      <div class="editorial-card rounded-3xl p-6 sm:p-8 space-y-6 bg-slate-50/70">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-4">
+          <div>
+            <span class="inline-block px-3 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold uppercase tracking-wide">
+              Aclaración Conceptual Clave
+            </span>
+            <h3 class="font-display font-bold text-2xl text-slate-900 mt-1">
+              ¡No los confundas! Excreción vs. Egestión vs. Secreción
+            </h3>
+          </div>
+          <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-3 py-1.5 rounded-lg border border-indigo-200 w-fit">
+            💡 Concepto clave de evaluación
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Excreción -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-lg text-teal-800">1. Excreción</span>
+              <span class="px-2 py-0.5 rounded bg-teal-50 text-teal-700 text-xs font-bold">Desecho celular</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Eliminación de sustancias tóxicas producidas <strong>dentro de las células</strong> durante el metabolismo (respiración celular y degradación de proteínas).
+            </p>
+            <div class="text-xs font-semibold text-slate-700 bg-slate-50 p-2.5 rounded-lg">
+              <strong>Ejemplos:</strong> Urea, ácido úrico, amoniaco, dióxido de carbono (CO₂) y exceso de sales.
+            </div>
+          </div>
+
+          <!-- Egestión / Defecación -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-lg text-amber-800">2. Egestión (Defecación)</span>
+              <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 text-xs font-bold">No absorbido</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Expulsión por el ano de los <strong>restos de alimentos no digeridos</strong> que jamás llegaron a entrar a las células ni a la sangre (solo pasaron por el tubo digestivo).
+            </p>
+            <div class="text-xs font-semibold text-slate-700 bg-slate-50 p-2.5 rounded-lg">
+              <strong>Ejemplos:</strong> Heces fecales (fibra vegetal/celulosa, bacterias intestinales).
+            </div>
+          </div>
+
+          <!-- Secreción -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-lg text-sky-800">3. Secreción</span>
+              <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-xs font-bold">Sustancia útil</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Producción y liberación de sustancias elaboradas por glándulas que cumplen una <strong>función biológica útil</strong> en el organismo.
+            </p>
+            <div class="text-xs font-semibold text-slate-700 bg-slate-50 p-2.5 rounded-lg">
+              <strong>Ejemplos:</strong> Saliva, jugo gástrico, hormonas (insulina, adrenalina) y leche materna.
+            </div>
+          </div>
+        </div>
+
+        <!-- Dato Curioso Integrado: Pulmones y Sudor -->
+        <div class="curiosity-badge rounded-2xl p-5 flex flex-col sm:flex-row items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-amber-400/30 text-amber-900 flex items-center justify-center text-2xl shrink-0">
+            🫁
+          </div>
+          <div class="space-y-1">
+            <h4 class="font-display font-bold text-base text-amber-950">
+              ¿Sabías qué? Tus pulmones y tu piel también son órganos excretores
+            </h4>
+            <p class="text-sm text-amber-950/90 leading-relaxed">
+              Aunque solemos asociar la excreción únicamente con los riñones, cada vez que exhalas estás excretando <strong>dióxido de carbono (CO₂)</strong> —un desecho tóxico de la respiración mitocondrial— y vapor de agua. Asimismo, las <strong>glándulas sudoríparas</strong> de la piel eliminan agua, sales minerales y pequeñas cantidades de urea mediante el sudor, cumpliendo una doble función: termorregulación y excreción auxiliar.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2. BIOQUÍMICA DE LOS DESECHOS NITROGENADOS
+         ===================================================================== -->
+    <section id="bioquimica" class="scroll-mt-24 space-y-8">
+      <div class="max-w-3xl space-y-3">
+        <span class="inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider">
+          Bioquímica del Metabolismo
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
+          ¿De dónde sale el nitrógeno tóxico?
+        </h2>
+        <p class="text-slate-600 text-base leading-relaxed">
+          Mientras que los carbohidratos y las grasas se degradan hasta formar agua (H₂O) y dióxido de carbono (CO₂), las <strong>proteínas</strong> y los <strong>ácidos nucleicos (ADN/ARN)</strong> contienen nitrógeno. Al metabolizar los aminoácidos ocurre la <strong>desaminación</strong>: se arranca el grupo amino (<strong>-NH₂</strong>), el cual capta un protón y se convierte inmediatamente en <strong>amoniaco (NH₃)</strong>, un compuesto sumamente alcalino y neurotóxico.
+        </p>
+      </div>
+
+      <!-- Filtro Interactivo -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold uppercase text-slate-500 mr-1">Filtrar estrategia:</span>
+        <button onclick="filterWastes('all')" data-waste-filter="all" class="waste-filter-btn px-4 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs sm:text-sm transition-colors">
+          Ver las 3 estrategias
+        </button>
+        <button onclick="filterWastes('amoniaco')" data-waste-filter="amoniaco" class="waste-filter-btn px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-sky-50 text-slate-700 font-bold text-xs sm:text-sm transition-colors">
+          Amoniotélicos (Amoniaco)
+        </button>
+        <button onclick="filterWastes('urea')" data-waste-filter="urea" class="waste-filter-btn px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-indigo-50 text-slate-700 font-bold text-xs sm:text-sm transition-colors">
+          Ureotélicos (Urea)
+        </button>
+        <button onclick="filterWastes('urico')" data-waste-filter="urico" class="waste-filter-btn px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-emerald-50 text-slate-700 font-bold text-xs sm:text-sm transition-colors">
+          Uricotélicos (Ácido Úrico)
+        </button>
+      </div>
+
+      <!-- Tarjetas de las 3 estrategias -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- 1. Amoniaco -->
+        <article data-waste="amoniaco" class="waste-card editorial-card rounded-2xl p-6 flex flex-col justify-between border-t-4 border-t-sky-500">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-sky-700 uppercase">Amoniotélicos</span>
+                <h3 class="font-display font-bold text-2xl text-slate-900">Amoniaco (NH₃)</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">Toxicidad Extrema</span>
+            </div>
+
+            <div class="bg-slate-50 rounded-xl p-3.5 space-y-2.5 text-xs">
+              <div>
+                <div class="flex justify-between font-bold text-slate-700 mb-1">
+                  <span>Costo energético de síntesis:</span>
+                  <span class="text-emerald-700">Ninguno (directo)</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-200 rounded-full"><div class="bg-emerald-500 h-full w-[10%] rounded-full"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between font-bold text-slate-700 mb-1">
+                  <span>Agua requerida para diluir:</span>
+                  <span class="text-sky-700">Muy alta (~400 mL/g N)</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-200 rounded-full"><div class="bg-sky-500 h-full w-full rounded-full"></div></div>
+              </div>
+            </div>
+
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Al ser tan soluble y venenoso, solo pueden excretarlo directamente animales rodeados de abundante agua que lo diluya al instante a través de branquias o la superficie corporal.
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-100 text-xs text-slate-700">
+            <strong>Ejemplos:</strong> Esponjas, cnidarios, equinodermos, crustáceos acuáticos, peces óseos y larvas de anfibios (renacuajos).
+          </div>
+        </article>
+
+        <!-- 2. Urea -->
+        <article data-waste="urea" class="waste-card editorial-card rounded-2xl p-6 flex flex-col justify-between border-t-4 border-t-indigo-500">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-indigo-700 uppercase">Ureotélicos</span>
+                <h3 class="font-display font-bold text-2xl text-slate-900">Urea (CH₄N₂O)</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">Toxicidad Media</span>
+            </div>
+
+            <div class="bg-slate-50 rounded-xl p-3.5 space-y-2.5 text-xs">
+              <div>
+                <div class="flex justify-between font-bold text-slate-700 mb-1">
+                  <span>Costo energético (ATP):</span>
+                  <span class="text-amber-700">Moderado (Hígado)</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-200 rounded-full"><div class="bg-amber-500 h-full w-[55%] rounded-full"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between font-bold text-slate-700 mb-1">
+                  <span>Agua requerida para diluir:</span>
+                  <span class="text-indigo-700">Moderada (~50 mL/g N)</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-200 rounded-full"><div class="bg-indigo-500 h-full w-[50%] rounded-full"></div></div>
+              </div>
+            </div>
+
+            <p class="text-sm text-slate-600 leading-relaxed">
+              En el <strong>hígado</strong>, mediante el <strong>ciclo de la ornitina (ciclo de la urea)</strong>, el amoniaco se combina con CO₂ gastando energía (ATP) para formar urea, que es <strong>100,000 veces menos tóxica</strong> y puede almacenarse en la vejiga.
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-100 text-xs text-slate-700">
+            <strong>Ejemplos:</strong> Mamíferos (humanos, felinos, ballenas), anfibios adultos, tiburones y rayas.
+          </div>
+        </article>
+
+        <!-- 3. Ácido Úrico -->
+        <article data-waste="urico" class="waste-card editorial-card rounded-2xl p-6 flex flex-col justify-between border-t-4 border-t-emerald-500">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-emerald-700 uppercase">Uricotélicos</span>
+                <h3 class="font-display font-bold text-2xl text-slate-900">Ácido Úrico (C₅H₄N₄O₃)</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">Casi Insoluble</span>
+            </div>
+
+            <div class="bg-slate-50 rounded-xl p-3.5 space-y-2.5 text-xs">
+              <div>
+                <div class="flex justify-between font-bold text-slate-700 mb-1">
+                  <span>Costo energético (ATP):</span>
+                  <span class="text-rose-700">Alto (Síntesis compleja)</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-200 rounded-full"><div class="bg-rose-500 h-full w-[90%] rounded-full"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between font-bold text-slate-700 mb-1">
+                  <span>Agua requerida para expulsar:</span>
+                  <span class="text-emerald-700">Mínima (~10 mL/g N)</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-200 rounded-full"><div class="bg-emerald-500 h-full w-[12%] rounded-full"></div></div>
+              </div>
+            </div>
+
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Precipita en forma de cristales blancos o pasta semisólida casi sin agua. Aunque cuesta más energía fabricarlo, es vital para animales de zonas áridas, voladores o que se desarrollan dentro de un huevo con cáscara.
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-100 text-xs text-slate-700">
+            <strong>Ejemplos:</strong> Insectos, caracoles terrestres, reptiles y aves.
+          </div>
+        </article>
+      </div>
+
+      <!-- 3 Datos Curiosos de Bioquímica (Tarjetas desplegables/destacadas) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+        <div class="curiosity-badge rounded-2xl p-5 space-y-2">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-900 text-amber-50 text-[11px] font-bold uppercase">🇵🇪 Historia y Biología</span>
+          <h4 class="font-display font-bold text-base text-amber-950">El Guano Peruano: Oro blanco hecho de ácido úrico</h4>
+          <p class="text-xs sm:text-sm text-amber-950/90 leading-relaxed">
+            Las aves guaneras de la costa peruana (como el <strong>guanay</strong>, el piquero y el pelícano) excretan ácido úrico rico en nitrógeno y fosfatos. Como en las islas del litoral casi nunca llueve, estos depósitos no se lavan y se acumulan formando el <strong>guano de las islas</strong>, que en el siglo XIX fue el fertilizante más codiciado del planeta.
+          </p>
+        </div>
+
+        <div class="curiosity-badge rounded-2xl p-5 space-y-2">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-900 text-amber-50 text-[11px] font-bold uppercase">🦈 Truco Osmótico</span>
+          <h4 class="font-display font-bold text-base text-amber-950">¿Por qué los tiburones acumulan urea en su sangre?</h4>
+          <p class="text-xs sm:text-sm text-amber-950/90 leading-relaxed">
+            A diferencia de los peces óseos, los <strong>tiburones y rayas</strong> retienen grandes concentraciones de <strong>urea</strong> y una molécula protectora llamada <strong>TMAO</strong> en su sangre. Esto hace que sus fluidos internos sean ligeramente más concentrados que el agua de mar, evitando que pierdan agua por ósmosis.
+          </p>
+        </div>
+
+        <div class="curiosity-badge rounded-2xl p-5 space-y-2">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-900 text-amber-50 text-[11px] font-bold uppercase">🐸 Metamorfosis Química</span>
+          <h4 class="font-display font-bold text-base text-amber-950">De amoniotélico a ureotélico en una sola vida</h4>
+          <p class="text-xs sm:text-sm text-amber-950/90 leading-relaxed">
+            Los <strong>renacuajos</strong> viven sumergidos y excretan <strong>amoniaco</strong> por sus branquias. Durante la metamorfosis, cuando desarrollan pulmones y patas para salir a tierra firme como <strong>ranas adultas</strong>, su hígado activa las enzimas del ciclo de la urea y cambian su desecho principal a <strong>urea</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. EVOLUCIÓN DE LAS ESTRUCTURAS EXCRETORAS EN INVERTEBRADOS
+         ===================================================================== -->
+    <section id="invertebrados" class="scroll-mt-24 space-y-8">
+      <div class="max-w-3xl space-y-3">
+        <span class="inline-block px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold uppercase tracking-wider">
+          Anatomía Comparada • Invertebrados
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
+          Evolución de las Estructuras Excretoras en Invertebrados
+        </h2>
+        <p class="text-slate-600 text-base leading-relaxed">
+          A medida que los animales aumentaron de tamaño y desarrollaron cavidades internas (celoma), la simple difusión dejó de ser suficiente y surgieron sistemas tubulares cada vez más sofisticados:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 1. Difusión y Vacuolas Contráctiles -->
+        <div class="editorial-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-lg bg-sky-50 text-sky-800 font-bold text-xs">Protozoos, Poríferos y Cnidarios</span>
+            <span class="text-xl">🧽</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900">Difusión Simple y Vacuolas Contráctiles</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Las esponjas y medusas carecen de órganos excretores: todas sus células están en contacto directo con el agua y eliminan amoniaco por <strong>difusión simple</strong>. En protozoarios de agua dulce (como el <em>Paramecium</em>), existen <strong>vacuolas contráctiles</strong> que bombean el exceso de agua hacia el exterior como una bomba de achique.
+          </p>
+        </div>
+
+        <!-- 2. Protonefridios -->
+        <div class="editorial-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-800 font-bold text-xs">Platelmintos (Planarias, Tenias)</span>
+            <span class="text-xl">🔥</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900">Protonefridios y Células Flamígeras</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Son redes de túbulos ciegos (cerrados en su extremo interno) que terminan en <strong>células flamígeras</strong> (o solenocitos). Se llaman «flamígeras» porque poseen un penacho de cilios cuyo movimiento ondulatorio al microscopio parece el parpadeo de una <strong>llama de vela</strong>, impulsando el fluido hacia el exterior por un <strong>nefridioporo</strong>.
+          </p>
+        </div>
+
+        <!-- 3. Metanefridios -->
+        <div class="editorial-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-lg bg-rose-50 text-rose-800 font-bold text-xs">Anélidos y Moluscos</span>
+            <span class="text-xl">🪱</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900">Metanefridios y Órganos de Bojanus</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            A diferencia de los protonefridios, estos tubos están abiertos por ambos lados. Poseen un embudo ciliado llamado <strong>nefridiostoma</strong> que recoge líquido directamente de la cavidad corporal (<strong>celoma</strong>), reabsorbe sales útiles a lo largo del túbulo y expulsa la orina por el <strong>nefridióporo</strong>. En moluscos reciben el nombre especializado de <strong>Órganos de Bojanus</strong>.
+          </p>
+        </div>
+
+        <!-- 4. Túbulos de Malpighi -->
+        <div class="editorial-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-lg bg-amber-50 text-amber-800 font-bold text-xs">Insectos y Miriápodos</span>
+            <span class="text-xl">🪲</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900">Túbulos de Malpighi + Recto</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Son decenas de tubos delgados cerrados que flotan en la hemolinfa y desembocan entre el intestino medio y el posterior. Secretan potasio y ácido úrico hacia su interior; luego, en el <strong>recto</strong>, glándulas especiales reabsorben casi toda el agua y las sales, dejando cristales secos de ácido úrico que salen con las heces.
+          </p>
+        </div>
+
+        <!-- 5. Glándulas Verdes -->
+        <div class="editorial-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-lg bg-orange-50 text-orange-800 font-bold text-xs">Crustáceos (Cangrejos, Camarones)</span>
+            <span class="text-xl">🦐</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900">Glándulas Verdes o Antenales</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Situadas en la región cefálica, consisten en un saco terminal que filtra la hemolinfa, un túbulo excretor y una vejiga que desemboca en un poro ubicado exactamente <strong>en la base de las antenas</strong>. Además de eliminar desechos, regulan el equilibrio iónico en ambientes marinos y estuarinos.
+          </p>
+        </div>
+
+        <!-- 6. Glándulas Coxales -->
+        <div class="editorial-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-lg bg-purple-50 text-purple-800 font-bold text-xs">Arácnidos (Arañas, Escorpiones)</span>
+            <span class="text-xl">🕷️</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900">Glándulas Coxales</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Son sacos esféricos inmersos en la hemolinfa del cefalotórax que recolectan desechos y los conducen hacia poros excretores situados en la <strong>coxa</strong> (el segmento basal de las patas locomotoras). Muchos arácnidos combinan estas glándulas con túbulos de Malpighi y excretan <strong>guanina</strong> (aún más insoluble que el ácido úrico).
+          </p>
+        </div>
+      </div>
+
+      <!-- Dato curioso lombrices -->
+      <div class="curiosity-badge rounded-2xl p-5 flex flex-col sm:flex-row items-start gap-4">
+        <div class="w-11 h-11 rounded-xl bg-amber-400/30 text-amber-900 flex items-center justify-center text-2xl shrink-0">
+          🪱
+        </div>
+        <div class="space-y-1">
+          <h4 class="font-display font-bold text-base text-amber-950">
+            ¿Sabías qué? Una lombriz de tierra orina hasta el 60% de su peso cada día
+          </h4>
+          <p class="text-sm text-amber-950/90 leading-relaxed">
+            Como las lombrices respiran a través de su piel húmeda, el agua del suelo entra constantemente en su cuerpo por ósmosis. Para no hincharse, sus pares de <strong>metanefridios</strong> (presentes en casi todos los anillos de su cuerpo) trabajan sin descanso filtrando el celoma y produciendo diariamente un volumen de orina sumamente diluida equivalente al <strong>60% de su peso corporal</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. INGENIERÍA RENAL EN VERTEBRADOS
+         ===================================================================== -->
+    <section id="vertebrados" class="scroll-mt-24 space-y-12">
+      <div class="max-w-3xl space-y-3">
+        <span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold uppercase tracking-wider">
+          Fisiología Comparada • Cordados
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
+          Ingeniería Renal en Vertebrados
+        </h2>
+        <p class="text-slate-600 text-base leading-relaxed">
+          Los vertebrados poseen riñones pares estrechamente acoplados al sistema circulatorio. Tanto en la evolución de las especies (filogenia) como en el desarrollo embrionario (ontogenia), el riñón atraviesa tres estadios sucesivos:
+        </p>
+      </div>
+
+      <!-- Selector Interactivo de Evolución Renal -->
+      <div class="editorial-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button onclick="selectKidneyVersion(1)" id="kidney-btn-1" class="kidney-step-btn text-left p-5 rounded-2xl bg-teal-50/70 border-2 border-teal-600 transition-all">
+            <span class="inline-block px-2.5 py-0.5 rounded bg-teal-600 text-white text-xs font-bold mb-2">Estadio 1 • Embrionario</span>
+            <h3 class="font-display font-bold text-xl text-slate-900">Pronefros</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Riñón cefálico transitorio en embriones de todos los vertebrados.</p>
+          </button>
+
+          <button onclick="selectKidneyVersion(2)" id="kidney-btn-2" class="kidney-step-btn text-left p-5 rounded-2xl bg-slate-50 hover:bg-slate-100 border-2 border-transparent transition-all">
+            <span class="inline-block px-2.5 py-0.5 rounded bg-slate-200 text-slate-700 text-xs font-bold mb-2">Estadio 2 • Anamniotas</span>
+            <h3 class="font-display font-bold text-xl text-slate-900">Mesonefros</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Riñón troncal funcional en peces y anfibios adultos.</p>
+          </button>
+
+          <button onclick="selectKidneyVersion(3)" id="kidney-btn-3" class="kidney-step-btn text-left p-5 rounded-2xl bg-slate-50 hover:bg-slate-100 border-2 border-transparent transition-all">
+            <span class="inline-block px-2.5 py-0.5 rounded bg-slate-200 text-slate-700 text-xs font-bold mb-2">Estadio 3 • Amniotas</span>
+            <h3 class="font-display font-bold text-xl text-slate-900">Metanefros</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Riñón definitivo en reptiles, aves y mamíferos (con nefronas).</p>
+          </button>
+        </div>
+
+        <div id="kidney-detail-box" class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col sm:flex-row items-start gap-5">
+          <div id="kidney-detail-icon" class="w-12 h-12 rounded-xl bg-teal-600 text-white flex items-center justify-center font-display font-extrabold text-xl shrink-0">
+            01
+          </div>
+          <div class="space-y-1.5">
+            <h4 id="kidney-detail-title" class="font-display font-bold text-lg text-slate-900">
+              Pronefros (Riñón Cefálico)
+            </h4>
+            <p id="kidney-detail-desc" class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Aparece en la región anterior del embrión de todos los vertebrados. Está formado por túbulos segmentarios simples que recogen fluido del celoma. Solo permanece funcional en adultos de vertebrados muy primitivos (como los mixinos); en el resto degenera y da paso al mesonefros.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pestañas de Adaptaciones por Hábitat -->
+      <div class="space-y-6">
+        <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-4">
+          <button onclick="switchVertebrateTab('acuaticos')" id="vtab-acuaticos" class="vtab-btn px-4 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs sm:text-sm transition-colors">
+            1. Peces Marinos vs. Agua Dulce y Anfibios
+          </button>
+          <button onclick="switchVertebrateTab('reptiles-aves')" id="vtab-reptiles-aves" class="vtab-btn px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition-colors">
+            2. Reptiles y Aves (Glándulas de sal y vuelo)
+          </button>
+          <button onclick="switchVertebrateTab('mamiferos')" id="vtab-mamiferos" class="vtab-btn px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition-colors">
+            3. Mamíferos (Asa de Henle y Circuito Urinario)
+          </button>
+        </div>
+
+        <!-- TAB 1: PECES Y ANFIBIOS -->
+        <div id="vcontent-acuaticos" class="vtab-content space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="editorial-card rounded-2xl p-6 space-y-3">
+              <span class="px-2.5 py-1 rounded-md bg-sky-100 text-sky-800 text-xs font-bold">Medio Hipertónico</span>
+              <h3 class="font-display font-bold text-lg text-slate-900">Peces Óseos Marinos</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                El agua de mar es más salada que su sangre, por lo que pierden agua constantemente por ósmosis. Para compensarlo, <strong>beben grandes cantidades de agua salada</strong>, producen muy poca orina y usan células especializadas en sus branquias (<strong>células de cloruro</strong>) para bombear activamente el exceso de sal hacia el océano.
+              </p>
+            </div>
+
+            <div class="editorial-card rounded-2xl p-6 space-y-3">
+              <span class="px-2.5 py-1 rounded-md bg-teal-100 text-teal-800 text-xs font-bold">Medio Hipotónico</span>
+              <h3 class="font-display font-bold text-lg text-slate-900">Peces de Agua Dulce</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Sus fluidos internos son más concentrados que el río o lago, así que el agua entra sin parar a través de sus branquias. Por ello <strong>nunca beben agua</strong>, absorben sales activamente mediante sus branquias y excretan grandes volúmenes de <strong>orina muy diluida</strong>.
+              </p>
+            </div>
+
+            <div class="editorial-card rounded-2xl p-6 space-y-3">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold">Doble Vida</span>
+              <h3 class="font-display font-bold text-lg text-slate-900">Anfibios Adultos</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Utilizan riñones <strong>mesonefros</strong> y excretan <strong>urea</strong>. Su recorrido sigue la ruta: <em>Riñones ➔ Uréteres ➔ Vejiga urinaria ➔ Cloaca</em>. Dato clave: la vejiga de los anfibios sirve también como reserva de agua que pueden reabsorber si se encuentran en un ambiente seco.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: REPTILES Y AVES -->
+        <div id="vcontent-reptiles-aves" class="vtab-content hidden space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="editorial-card rounded-2xl p-6 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-xl text-slate-900">Reptiles</h3>
+                <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold">Glándulas de Sal</span>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Poseen riñones <strong>metanefros</strong> y excretan <strong>ácido úrico</strong> (cristales blancos) a través de la ruta: <em>Riñones ➔ Uréteres ➔ Vejiga (ausente en serpientes y cocodrilos) ➔ Cloaca</em>.
+              </p>
+              <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-700">
+                <strong>🦎 ¿Por qué lloran las tortugas marinas e iguanas?</strong> Como sus riñones no pueden producir orina más salada que el agua de mar, poseen <strong>glándulas de la sal</strong> cerca de los ojos o fosas nasales que expulsan salmuera concentrada al exterior.
+              </div>
+            </div>
+
+            <div class="editorial-card rounded-2xl p-6 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-xl text-slate-900">Aves</h3>
+                <span class="px-2.5 py-1 rounded-md bg-sky-100 text-sky-800 text-xs font-bold">Diseño Aerodinámico</span>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Tienen riñones <strong>metanefros</strong> que conectan directamente mediante uréteres con la <strong>cloaca</strong>. <strong>Carecen de vejiga urinaria</strong> para evitar cargar el peso muerto del agua almacenada durante el vuelo, expulsando ácido úrico pastoso junto con las heces.
+              </p>
+              <div class="bg-amber-50 p-3.5 rounded-xl border border-amber-200 text-xs sm:text-sm text-amber-950">
+                <strong>🪶 Excepción evolutiva:</strong> El <strong>avestruz</strong> (un ave corredora no voladora) es la única ave moderna que posee una cámara tipo bolsa/vejiga funcional donde almacena orina líquida antes de expulsarla.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: MAMÍFEROS -->
+        <div id="vcontent-mamiferos" class="vtab-content hidden space-y-6">
+          <div class="editorial-card rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="space-y-2">
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900">
+                Mamíferos: La Nefrona y el Asa de Henle
+              </h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Los mamíferos somos los únicos vertebrados capaces de producir una orina mucho más concentrada que nuestra propia sangre. Esto se debe a que nuestras <strong>nefronas</strong> (más de 1 millón por riñón en humanos) cuentan con un segmento especializado en forma de horquilla llamado <strong>Asa de Henle</strong>, que crea un gradiente salino en la médula renal para recuperar agua al máximo.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <!-- Diagrama SVG limpio -->
+              <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-5 border border-slate-200 flex flex-col items-center">
+                <svg class="w-52 h-64" viewBox="0 0 220 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="103" y="20" width="5" height="120" fill="#EF4444" opacity="0.75"/>
+                  <rect x="112" y="20" width="5" height="120" fill="#3B82F6" opacity="0.75"/>
+
+                  <!-- 1. Riñones -->
+                  <g onclick="selectMammalOrgan(1)" class="cursor-pointer hover:opacity-85 transition-opacity">
+                    <path d="M75 45C50 45 40 70 45 95C50 118 75 122 85 105C90 95 82 85 82 80C82 75 90 65 85 55C82 48 79 45 75 45Z" fill="#0F766E" stroke="#0F172A" stroke-width="2.5"/>
+                    <path d="M145 45C170 45 180 70 175 95C170 118 145 122 135 105C130 95 138 85 138 80C138 75 130 65 135 55C138 48 141 45 145 45Z" fill="#0F766E" stroke="#0F172A" stroke-width="2.5"/>
+                    <circle cx="63" cy="80" r="11" fill="white" stroke="#0F172A" stroke-width="2"/>
+                    <text x="63" y="84" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F172A">1</text>
+                  </g>
+
+                  <!-- 2. Uréteres -->
+                  <g onclick="selectMammalOrgan(2)" class="cursor-pointer hover:opacity-85 transition-opacity">
+                    <path d="M82 95C85 135 92 165 96 190" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M138 95C135 135 128 165 124 190" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="133" cy="145" r="11" fill="white" stroke="#0F172A" stroke-width="2"/>
+                    <text x="133" y="149" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F172A">2</text>
+                  </g>
+
+                  <!-- 3. Vejiga -->
+                  <g onclick="selectMammalOrgan(3)" class="cursor-pointer hover:opacity-85 transition-opacity">
+                    <path d="M82 195C82 178 138 178 138 195C138 220 122 235 110 235C98 235 82 220 82 195Z" fill="#38BDF8" stroke="#0F172A" stroke-width="2.5"/>
+                    <circle cx="110" cy="206" r="12" fill="white" stroke="#0F172A" stroke-width="2"/>
+                    <text x="110" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F172A">3</text>
+                  </g>
+
+                  <!-- 4. Uretra -->
+                  <g onclick="selectMammalOrgan(4)" class="cursor-pointer hover:opacity-85 transition-opacity">
+                    <path d="M106 235V265H114V235" fill="#94A3B8" stroke="#0F172A" stroke-width="2"/>
+                    <circle cx="133" cy="252" r="11" fill="white" stroke="#0F172A" stroke-width="2"/>
+                    <text x="133" y="256" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F172A">4</text>
+                  </g>
+                </svg>
+                <span class="text-xs font-semibold text-slate-500 mt-1">Haz clic en cada número para ver su función</span>
+              </div>
+
+              <!-- Tarjetas de órganos -->
+              <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div onclick="selectMammalOrgan(1)" id="mammal-card-1" class="mammal-step-card cursor-pointer p-4 rounded-2xl bg-teal-50/70 border-2 border-teal-600 transition-all">
+                  <span class="text-xs font-bold text-teal-800 uppercase">01 • Filtración y Reabsorción</span>
+                  <h4 class="font-display font-bold text-base text-slate-900 mt-0.5">Riñones (Metanefros)</h4>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-1">Filtran unos 180 litros de plasma al día en humanos, reabsorbiendo el 99% del agua y nutrientes para formar ~1.5 L de orina.</p>
+                </div>
+
+                <div onclick="selectMammalOrgan(2)" id="mammal-card-2" class="mammal-step-card cursor-pointer p-4 rounded-2xl bg-slate-50 border-2 border-transparent transition-all">
+                  <span class="text-xs font-bold text-amber-700 uppercase">02 • Transporte Peristáltico</span>
+                  <h4 class="font-display font-bold text-base text-slate-900 mt-0.5">Uréteres</h4>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-1">Dos conductos musculares que impulsan la orina desde la pelvis renal hacia la vejiga mediante ondas peristálticas.</p>
+                </div>
+
+                <div onclick="selectMammalOrgan(3)" id="mammal-card-3" class="mammal-step-card cursor-pointer p-4 rounded-2xl bg-slate-50 border-2 border-transparent transition-all">
+                  <span class="text-xs font-bold text-sky-700 uppercase">03 • Almacenamiento</span>
+                  <h4 class="font-display font-bold text-base text-slate-900 mt-0.5">Vejiga Urinaria</h4>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-1">Órgano muscular hueco revestido por urotelio elástico que se distiende para almacenar la orina hasta la micción.</p>
+                </div>
+
+                <div onclick="selectMammalOrgan(4)" id="mammal-card-4" class="mammal-step-card cursor-pointer p-4 rounded-2xl bg-slate-50 border-2 border-transparent transition-all">
+                  <span class="text-xs font-bold text-slate-700 uppercase">04 • Expulsión</span>
+                  <h4 class="font-display font-bold text-base text-slate-900 mt-0.5">Uretra</h4>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-1">Conducto terminal que evacúa la orina al exterior. En machos cumple doble función (urinaria y reproductora) y es más larga.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. GALERÍA DE DATOS CURIOSOS ('¿SABÍAS QUÉ?') & MAPA CONCEPTUAL
+         ===================================================================== -->
+    <section id="curiosidades" class="scroll-mt-24 space-y-12">
+      <!-- Galería de Datos Curiosos Extremos en Mamíferos -->
+      <div class="space-y-6">
+        <div class="max-w-3xl space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider">
+            Récords de la Naturaleza
+          </span>
+          <h2 class="font-display font-extrabold text-3xl text-slate-900">
+            ¿Sabías qué? Curiosidades extremas del mundo animal
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base">
+            Haz clic en cada tarjeta para desplegar la explicación fisiológica detrás de estas adaptaciones asombrosas:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Curiosidad 1: Rata Canguro -->
+          <div class="editorial-card rounded-2xl overflow-hidden flex flex-col">
+            <button onclick="toggleCuriosity(1)" class="p-5 text-left bg-amber-50/80 hover:bg-amber-100/70 transition-colors flex items-start justify-between gap-3 border-b border-amber-200">
+              <div>
+                <span class="text-xs font-bold text-amber-800 uppercase block mb-1">🐭 Desierto de Norteamérica</span>
+                <h3 class="font-display font-bold text-lg text-slate-900">La rata canguro nunca bebe agua en toda su vida</h3>
+              </div>
+              <span id="cur-icon-1" class="text-amber-900 font-bold text-lg shrink-0">+</span>
+            </button>
+            <div id="cur-body-1" class="p-5 text-sm text-slate-600 leading-relaxed bg-white">
+              Esta pequeña habitante del desierto obtiene el 90% de su agua de la oxidación celular de las semillas secas que come (<strong>agua metabólica</strong>). Sus nefronas tienen asas de Henle extraordinariamente largas capaces de producir una orina <strong>17 veces más concentrada que su sangre</strong> (en humanos el máximo es ~4 veces), expulsándola casi cristalizada.
+            </div>
+          </div>
+
+          <!-- Curiosidad 2: Oso Polar -->
+          <div class="editorial-card rounded-2xl overflow-hidden flex flex-col">
+            <button onclick="toggleCuriosity(2)" class="p-5 text-left bg-sky-50/80 hover:bg-sky-100/70 transition-colors flex items-start justify-between gap-3 border-b border-sky-200">
+              <div>
+                <span class="text-xs font-bold text-sky-800 uppercase block mb-1">🐻‍❄️ Reciclaje Metabólico</span>
+                <h3 class="font-display font-bold text-lg text-slate-900">Los osos hibernan meses sin orinar ni defecar</h3>
+              </div>
+              <span id="cur-icon-2" class="text-sky-900 font-bold text-lg shrink-0">+</span>
+            </button>
+            <div id="cur-body-2" class="p-5 text-sm text-slate-600 leading-relaxed bg-white">
+              Durante la hibernación (hasta 5-7 meses), los osos no beben ni orinan. Si un humano hiciera esto moriría en días por intoxicación urémica. Sin embargo, el oso <strong>recicla su propia urea</strong>: la transporta de vuelta al intestino donde bacterias la descomponen, y el hígado reutiliza ese nitrógeno para <strong>fabricar nuevos aminoácidos y conservar su masa muscular</strong>.
+            </div>
+          </div>
+
+          <!-- Curiosidad 3: Camellos -->
+          <div class="editorial-card rounded-2xl overflow-hidden flex flex-col">
+            <button onclick="toggleCuriosity(3)" class="p-5 text-left bg-teal-50/80 hover:bg-teal-100/70 transition-colors flex items-start justify-between gap-3 border-b border-teal-200">
+              <div>
+                <span class="text-xs font-bold text-teal-800 uppercase block mb-1">🐪 Resistencia Extrema</span>
+                <h3 class="font-display font-bold text-lg text-slate-900">Los camellos producen orina espesa como jarabe</h3>
+              </div>
+              <span id="cur-icon-3" class="text-teal-900 font-bold text-lg shrink-0">+</span>
+            </button>
+            <div id="cur-body-3" class="p-5 text-sm text-slate-600 leading-relaxed bg-white">
+              Un camello puede perder hasta el <strong>25% al 30% de su peso corporal en agua</strong> sin sufrir colapso circulatorio (en humanos un 12% ya es fatal). Cuando están deshidratados, sus riñones reducen drásticamente la filtración y reabsorben tanta agua que su orina sale espesa como un jarabe, además de reciclar urea hacia su estómago.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mapa Conceptual Integrador -->
+      <div class="editorial-card rounded-3xl p-6 sm:p-8 space-y-6 bg-slate-900 text-white">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-400">Síntesis Visual</span>
+          <h3 class="font-display font-bold text-2xl sm:text-3xl mt-1">Mapa Conceptual Integrador</h3>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+          <!-- Columna 1 -->
+          <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-5 space-y-3">
+            <h4 class="font-display font-bold text-base text-purple-300 border-b border-slate-700 pb-2">
+              1. Estructuras en Invertebrados
+            </h4>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+              <li>• <strong>Difusión / Vacuolas:</strong> Protozoos, esponjas, medusas.</li>
+              <li>• <strong>Protonefridios (células flamígeras):</strong> Platelmintos.</li>
+              <li>• <strong>Metanefridios / Bojanus:</strong> Anélidos y moluscos.</li>
+              <li>• <strong>Túbulos de Malpighi:</strong> Insectos y miriápodos.</li>
+              <li>• <strong>Glándulas antenales y coxales:</strong> Crustáceos y arácnidos.</li>
+            </ul>
+          </div>
+
+          <!-- Columna 2 (Centro) -->
+          <div class="bg-gradient-to-b from-teal-900/80 to-slate-800 border border-teal-500/40 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+            <div class="text-center space-y-1">
+              <span class="px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 text-xs font-bold">Eje Central</span>
+              <h4 class="font-display font-extrabold text-xl text-white">EXCRECIÓN Y OSMORREGULACIÓN</h4>
+              <p class="text-xs text-slate-300">Eliminación de desechos metabólicos + equilibrio hídrico e iónico (Homeostasis).</p>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+              <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-700">
+                <strong class="text-sky-400 block">Amoniaco</strong>
+                <span class="text-[11px] text-slate-400">Muy tóxico / Acuáticos</span>
+              </div>
+              <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-700">
+                <strong class="text-indigo-400 block">Urea</strong>
+                <span class="text-[11px] text-slate-400">Anfibios y mamíferos</span>
+              </div>
+              <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-700">
+                <strong class="text-emerald-400 block">Ác. Úrico</strong>
+                <span class="text-[11px] text-slate-400">Insectos, reptiles, aves</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna 3 -->
+          <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-5 space-y-3">
+            <h4 class="font-display font-bold text-base text-sky-300 border-b border-slate-700 pb-2">
+              2. Ingeniería Renal en Vertebrados
+            </h4>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+              <li>• <strong>Evolución:</strong> Pronefros ➔ Mesonefros ➔ Metanefros (nefronas).</li>
+              <li>• <strong>Peces:</strong> Branquias regulan sales (células de cloruro).</li>
+              <li>• <strong>Reptiles:</strong> Glándulas de sal y ácido úrico.</li>
+              <li>• <strong>Aves:</strong> Sin vejiga urinaria (excepto el avestruz).</li>
+              <li>• <strong>Mamíferos:</strong> Asa de Henle concentra la orina.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. MINI-CHEQUEO DE COMPRENSIÓN (5 PREGUNTAS ORIGINALES)
+         ===================================================================== -->
+    <section id="chequeo" class="scroll-mt-24">
+      <div class="editorial-card rounded-3xl p-6 sm:p-10 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider">
+              Autoevaluación Conceptual
+            </span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1.5">
+              Mini-Chequeo de Comprensión (5 Preguntas)
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">
+              Pon a prueba tu comprensión sobre los conceptos clave, adaptaciones y curiosidades fisiológicas vistas en esta guía.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 px-5 py-3.5 rounded-2xl border border-slate-200 flex items-center gap-4 shrink-0">
+            <div>
+              <span class="block text-[11px] font-bold uppercase text-slate-500">Puntaje</span>
+              <div class="font-display font-extrabold text-2xl text-slate-900">
+                <span id="quiz-score">0</span> <span class="text-base text-slate-400">/ 5</span>
+              </div>
+              <span id="quiz-progress-text" class="text-xs font-semibold text-teal-700">0 de 5 respondidas</span>
+            </div>
+            <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700 transition-colors">
+              Reiniciar
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-container" class="space-y-6"></div>
+
+        <div id="quiz-final-banner" class="hidden rounded-2xl bg-teal-50 border border-teal-200 p-6 text-center space-y-3">
+          <h3 class="font-display font-bold text-xl text-teal-950">¡Autoevaluación Finalizada!</h3>
+          <p id="quiz-final-message" class="text-sm sm:text-base text-teal-900 font-medium max-w-xl mx-auto"></p>
+          <button onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-colors">
+            Volver a intentar
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white mt-16 py-8 px-4 text-center">
+    <div class="max-w-4xl mx-auto space-y-1">
+      <p class="font-display font-bold text-sm text-slate-800">
+        Fisiología Animal: Excreción y Osmorregulación
+      </p>
+      <p class="text-xs text-slate-500">
+        Guía de estudio de Biología Comparada • Homeostasis, Bioquímica y Adaptaciones Evolutivas
+      </p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       JAVASCRIPT INTERACTIVO
+       ===================================================================== -->
+  <script>
+    // Barra de progreso de lectura
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      const bar = document.getElementById('reading-progress');
+      if (bar) bar.style.width = `${progress}%`;
+    });
+
+    // Menú móvil
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Filtro de Desechos Nitrogenados
+    function filterWastes(type) {
+      const cards = document.querySelectorAll('.waste-card');
+      const buttons = document.querySelectorAll('.waste-filter-btn');
+
+      buttons.forEach(btn => {
+        const isSelected = btn.getAttribute('data-waste-filter') === type;
+        if (isSelected) {
+          btn.classList.add('bg-slate-900', 'text-white');
+          btn.classList.remove('bg-white', 'border', 'border-slate-300', 'text-slate-700');
+        } else {
+          btn.classList.remove('bg-slate-900', 'text-white');
+          btn.classList.add('bg-white', 'border', 'border-slate-300', 'text-slate-700');
+        }
+      });
+
+      cards.forEach(card => {
+        if (type === 'all' || card.getAttribute('data-waste') === type) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // Evolución del Riñón
+    const kidneyData = {
+      1: {
+        num: '01',
+        title: 'Pronefros (Riñón Cefálico)',
+        desc: 'Aparece en la región anterior del embrión de todos los vertebrados. Está formado por túbulos segmentarios simples que recogen fluido del celoma. Solo permanece funcional en adultos de vertebrados muy primitivos (como los mixinos); en el resto degenera y da paso al mesonefros.'
+      },
+      2: {
+        num: '02',
+        title: 'Mesonefros (Riñón Troncal)',
+        desc: 'Se desarrolla en la región media del tronco. Es el riñón definitivo y funcional en peces y anfibios adultos, y actúa de manera transitoria en los embriones de reptiles, aves y mamíferos mientras se forma el metanefros.'
+      },
+      3: {
+        num: '03',
+        title: 'Metanefros (Riñón Definitivo de Amniotas)',
+        desc: 'Es el órgano excretor más complejo, presente en reptiles, aves y mamíferos adultos. Carece de segmentación y contiene cientos de miles o millones de nefronas capaces de filtrar la sangre a alta presión y reabsorber eficientemente agua y solutos.'
+      }
+    };
+
+    function selectKidneyVersion(num) {
+      document.querySelectorAll('.kidney-step-btn').forEach(btn => {
+        btn.classList.remove('bg-teal-50/70', 'border-teal-600');
+        btn.classList.add('bg-slate-50', 'border-transparent');
+        const badge = btn.querySelector('span');
+        badge.classList.remove('bg-teal-600', 'text-white');
+        badge.classList.add('bg-slate-200', 'text-slate-700');
+      });
+
+      const activeBtn = document.getElementById(`kidney-btn-${num}`);
+      activeBtn.classList.remove('bg-slate-50', 'border-transparent');
+      activeBtn.classList.add('bg-teal-50/70', 'border-teal-600');
+      const activeBadge = activeBtn.querySelector('span');
+      activeBadge.classList.remove('bg-slate-200', 'text-slate-700');
+      activeBadge.classList.add('bg-teal-600', 'text-white');
+
+      const info = kidneyData[num];
+      document.getElementById('kidney-detail-icon').textContent = info.num;
+      document.getElementById('kidney-detail-title').textContent = info.title;
+      document.getElementById('kidney-detail-desc').textContent = info.desc;
+    }
+
+    // Pestañas de Vertebrados
+    function switchVertebrateTab(tabId) {
+      document.querySelectorAll('.vtab-content').forEach(c => c.classList.add('hidden'));
+      document.getElementById(`vcontent-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.vtab-btn').forEach(btn => {
+        btn.classList.remove('bg-slate-900', 'text-white');
+        btn.classList.add('bg-white', 'border', 'border-slate-300', 'text-slate-700');
+      });
+
+      const activeBtn = document.getElementById(`vtab-${tabId}`);
+      activeBtn.classList.remove('bg-white', 'border', 'border-slate-300', 'text-slate-700');
+      activeBtn.classList.add('bg-slate-900', 'text-white');
+    }
+
+    // Órganos de Mamíferos
+    function selectMammalOrgan(num) {
+      document.querySelectorAll('.mammal-step-card').forEach(card => {
+        card.classList.remove('bg-teal-50/70', 'border-teal-600');
+        card.classList.add('bg-slate-50', 'border-transparent');
+      });
+      const activeCard = document.getElementById(`mammal-card-${num}`);
+      activeCard.classList.remove('bg-slate-50', 'border-transparent');
+      activeCard.classList.add('bg-teal-50/70', 'border-teal-600');
+    }
+
+    // Acordeón Curiosidades
+    function toggleCuriosity(num) {
+      const body = document.getElementById(`cur-body-${num}`);
+      const icon = document.getElementById(`cur-icon-${num}`);
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden');
+      icon.textContent = isHidden ? '−' : '+';
+    }
+
+    // =========================================================================
+    // MINI-CHEQUEO DE COMPRENSIÓN (5 PREGUNTAS ORIGINALES Y ANALÍTICAS)
+    // =========================================================================
+    const quizQuestions = [
+      {
+        id: 1,
+        topic: 'Conceptos Fundamentales',
+        question: '¿Cuál es la diferencia esencial entre la excreción y la egestión (defecación)?',
+        options: [
+          'a) La excreción ocurre solo en vertebrados y la egestión en invertebrados.',
+          'b) La excreción elimina desechos producidos dentro de las células (como urea o CO₂), mientras que la egestión expulsa restos de alimento no digeridos del tubo digestivo.',
+          'c) La excreción libera sustancias útiles como hormonas, y la egestión libera amoniaco.',
+          'd) No existe diferencia; ambos términos significan exactamente lo mismo en fisiología.'
+        ],
+        correct: 1,
+        explanation: '¡Exacto! Las heces fecales son restos que nunca entraron a las células (egestión), mientras que la excreción expulsa subproductos del metabolismo celular.'
+      },
+      {
+        id: 2,
+        topic: 'Bioquímica y Metamorfosis',
+        question: '¿Por qué un renacuajo excreta amoniaco, pero al convertirse en rana adulta terrestre pasa a excretar urea?',
+        options: [
+          'a) Porque al vivir en tierra firme ya no dispone de agua ilimitada para diluir el amoniaco altamente tóxico, por lo que su hígado lo transforma en urea menos tóxica.',
+          'b) Porque las ranas adultas dejan de consumir proteínas en su dieta.',
+          'c) Porque el amoniaco pesa demasiado y le impediría saltar.',
+          'd) Porque las ranas adultas carecen de riñones.'
+        ],
+        correct: 0,
+        explanation: '¡Correcto! Durante la metamorfosis, el hígado activa el ciclo de la ornitina (ciclo de la urea) para convertir el amoniaco en urea, permitiendo conservar agua en tierra.'
+      },
+      {
+        id: 3,
+        topic: 'Invertebrados',
+        question: '¿Por qué las estructuras excretoras de las planarias (platelmintos) reciben el nombre de «células flamígeras»?',
+        options: [
+          'a) Porque producen calor corporal para sobrevivir en aguas frías.',
+          'b) Porque poseen un penacho de cilios cuyo movimiento ondulatorio al microscopio se asemeja al parpadeo de una llama.',
+          'c) Porque queman los desechos con ácido sulfúrico.',
+          'd) Porque son de color rojo brillante y se ubican en las antenas.'
+        ],
+        correct: 1,
+        explanation: '¡Muy bien! El batido continuo de sus cilios internos impulsa el fluido hacia los túbulos del protonefridio y recuerda visualmente a la llama de una vela.'
+      },
+      {
+        id: 4,
+        topic: 'Adaptaciones en Vertebrados',
+        question: '¿Qué adaptación permite a las tortugas marinas y a las iguanas marinas eliminar el exceso de sal ingerido en el océano?',
+        options: [
+          'a) Tienen asas de Henle diez veces más largas que las de los humanos.',
+          'b) Poseen glándulas de la sal cerca de los ojos o fosas nasales que expulsan salmuera concentrada.',
+          'c) Filtran la sal exclusivamente a través de sus pulmones.',
+          'd) Almacenan la sal en una vejiga gigante durante toda su vida.'
+        ],
+        correct: 1,
+        explanation: '¡Así es! Dado que los riñones de los reptiles no pueden producir orina más salada que el mar, usan glándulas de sal craneales ("lágrimas saladas") para mantener su equilibrio osmótico.'
+      },
+      {
+        id: 5,
+        topic: 'Fisiología Extrema',
+        question: '¿Cómo logra la rata canguro del desierto sobrevivir toda su vida sin beber agua líquida?',
+        options: [
+          'a) Absorbe humedad directamente a través de sus escamas.',
+          'b) No realiza respiración celular ni degrada proteínas.',
+          'c) Aprovecha el agua metabólica de las semillas y posee asas de Henle muy largas que concentran su orina hasta 17 veces más que su sangre.',
+          'd) Excreta amoniaco gaseoso por las branquias.'
+        ],
+        correct: 2,
+        explanation: '¡Excelente! La combinación de agua metabólica oxidativa y nefronas con asas de Henle extremadamente largas le permite minimizar al máximo la pérdida de agua.'
+      }
+    ];
+
+    let userAnswers = {};
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+
+      quizQuestions.forEach(q => {
+        const answeredIdx = userAnswers[q.id];
+        const isAnswered = answeredIdx !== undefined;
+
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl p-5 sm:p-6 bg-slate-50/70 border border-slate-200 space-y-4';
+
+        let optionsHtml = '';
+        q.options.forEach((opt, idx) => {
+          let btnStyle = 'bg-white hover:bg-slate-100 border-slate-200 text-slate-700';
+          let icon = '';
+
+          if (isAnswered) {
+            if (idx === q.correct) {
+              btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
+              icon = '✓';
+            } else if (idx === answeredIdx && answeredIdx !== q.correct) {
+              btnStyle = 'bg-rose-50 border-rose-400 text-rose-900 font-semibold';
+              icon = '✕';
+            } else {
+              btnStyle = 'bg-white/60 border-slate-200 text-slate-400';
+            }
+          }
+
+          optionsHtml += `
+            <button
+              onclick="selectAnswer(${q.id}, ${idx})"
+              ${isAnswered ? 'disabled' : ''}
+              class="w-full text-left px-4 py-3 rounded-xl border text-sm font-medium transition-all flex items-center justify-between gap-3 ${btnStyle} ${!isAnswered ? 'cursor-pointer' : 'cursor-default'}">
+              <span>${opt}</span>
+              <span class="font-bold shrink-0">${icon}</span>
+            </button>
+          `;
+        });
+
+        const feedbackHtml = isAnswered ? `
+          <div class="p-4 rounded-xl border ${answeredIdx === q.correct ? 'bg-emerald-50/80 border-emerald-200 text-emerald-950' : 'bg-amber-50 border-amber-200 text-amber-950'} text-xs sm:text-sm leading-relaxed">
+            <strong class="block mb-0.5">${answeredIdx === q.correct ? 'Respuesta correcta:' : 'Explicación:'}</strong>
+            ${q.explanation}
+          </div>
+        ` : '';
+
+        card.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">
+              <span class="text-teal-700 mr-1">${q.id}.</span> ${q.question}
+            </h3>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-md bg-slate-200/80 text-slate-700 text-xs font-bold w-fit">
+              ${q.topic}
+            </span>
+          </div>
+          <div class="space-y-2 pt-1">
+            ${optionsHtml}
+          </div>
+          ${feedbackHtml}
+        `;
+
+        container.appendChild(card);
+      });
+
+      updateScoreUI();
+    }
+
+    function selectAnswer(questionId, optionIdx) {
+      if (userAnswers[questionId] !== undefined) return;
+      userAnswers[questionId] = optionIdx;
+      renderQuiz();
+    }
+
+    function updateScoreUI() {
+      const answeredKeys = Object.keys(userAnswers);
+      let score = 0;
+      answeredKeys.forEach(k => {
+        const q = quizQuestions.find(item => item.id === Number(k));
+        if (q && userAnswers[k] === q.correct) score++;
+      });
+
+      document.getElementById('quiz-score').textContent = score;
+      document.getElementById('quiz-progress-text').textContent = `${answeredKeys.length} de 5 respondidas`;
+
+      const finalBanner = document.getElementById('quiz-final-banner');
+      const finalMsg = document.getElementById('quiz-final-message');
+      if (answeredKeys.length === quizQuestions.length) {
+        finalBanner.classList.remove('hidden');
+        if (score === 5) {
+          finalMsg.textContent = `¡Puntaje perfecto: 5 de 5! Dominas tanto los fundamentos bioquímicos como las adaptaciones comparadas de excreción y osmorregulación.`;
+        } else if (score >= 3) {
+          finalMsg.textContent = `Obtuviste ${score} de 5 aciertos. Muy buen dominio del tema; repasa las explicaciones anteriores para afinar los detalles.`;
+        } else {
+          finalMsg.textContent = `Obtuviste ${score} de 5 aciertos. Te sugerimos revisar las secciones de bioquímica y adaptaciones y volver a intentarlo.`;
+        }
+      } else {
+        finalBanner.classList.add('hidden');
+      }
+    }
+
+    function resetQuiz() {
+      userAnswers = {};
+      renderQuiz();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
